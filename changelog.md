@@ -6,6 +6,31 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Versions are
 
 ---
 
+## 2026-11-24 — Daily data refresh
+
+### Changed
+- **Tech v3:** Prices, day change, 6M/90D/30D/YTD returns, 6-month sparklines and fundamentals refreshed to the 9:36 AM ET snapshot (23 cards, plus the AMBA watchlist card). Hero stamp carries the snapshot time.
+- **Deep-Dive v4:** Current prices refreshed for all 9 picks, including the "stock at $X" figure in 7 Wall Street boxes (FLNC, AAOI, MU, SMCI, SNDK, ANET, AMPX). APH and VST quote upside percentages rather than an absolute price, so those boxes carry no price to refresh. Entry zones, take-profit levels and analyst mean/high/low targets left untouched by design.
+- **Reversal badges:** 4 → 6. OKTA joins with a down-reversal; AOSL flips to an up-reversal.
+
+### Movers since the Nov 19 snapshot
+- Down >10%: SNDK -22.7%, AMPX -17.1%, ANET -15.7%, VICR -13.1%, MU -12.6%, AOSL -12.4%, LUMN -12.2%, ARM -12.0%, AMBA -11.6%, STX -10.9%, MRVL -10.8%.
+- Nothing gained more than 1%. Best of the book: MNDY +0.9%, AEP +0.4%, OKTA +0.4%, DOCU +0.3%.
+- Breadth: 4 up, 25 down across the 29 names present in both snapshots. Median move -8.6%.
+
+### Notes
+- **SNDK executed an 8:1 forward split, effective 2026-11-20.** Yahoo has re-based every SNDK price field, so the displayed price moves from $829.30 to $80.14. The card's entry zone ($1,000–1,300), take profit ($2,000), analyst targets (mean $1,399, high $2,000, low $1,000) and moving averages are still written in pre-split dollars. A price-only swap would leave the card implying ~17x upside, so an additive badge — "8:1 SPLIT 11/20 · LEVELS PRE-SPLIT" — now sits next to the ticker. Nothing else on that card was altered. **Re-basing those levels is a thesis edit and is still outstanding.**
+- The split is confirmed against the prior changelog: the Nov 19 entry recorded SNDK's 52-week high as $2,354 pre-split, and Yahoo now reports $294.30 post-split. $294.30 × 8 = $2,354.4, an exact match.
+- SNDK's -22.7% move above is split-adjusted: the Nov 19 price of $829.30 divided by 8 gives a $103.66 comparable, against $80.14 today.
+- This is a sector-wide derating, not a stock-specific one. The AI/memory selloff began Friday Nov 20 on a NAND price forecast and spread across the buildout trade. Same-session index moves at the snapshot: SMH -6.5%, QQQ -2.3%, SPY -1.2%.
+- Micron reports fiscal Q1 2027 results after the close on **Thursday, Dec 17, 2026**. That is the next scheduled catalyst for MU, STX and SNDK.
+- **Known stale prose, deliberately not changed:** the APH, VST and ANET pick cards still quote pre-refresh absolute prices inside their upside sentences and stale 50d/200d moving averages. Those are thesis prose, not data cells, and rewriting them changes analyst-upside claims. Flagged for a human edit rather than patched by the refresh.
+- Prices are an intraday snapshot (9:36 AM ET, six minutes after the open), not a close. The hero stamp on both docs states the time so the figure is never mistaken for a settlement price. Expect wider-than-usual tracking error against the close in a tape moving 6%+ intraday.
+- Every ticker is cross-checked between two independent Yahoo endpoints before it is accepted. FLNC was the only disagreement (chart 3.875 vs quote 3.835, 1.04%), consistent with open-bell volatility; the quote value was used.
+- Verified after writing: both docs rendered headless (Edge), all 40 value checks read back out of the live DOM against the data file, zero page errors, zero console errors, no horizontal overflow at 1440 or 1024, zero empty or NaN cells. All 144 non-price dollar amounts in the deep-dive pick cards were diffed before and after — zero changed. The SNDK badge measures 5.64:1 contrast, single row, no clipping.
+
+---
+
 ## 2026-11-19 — Daily data refresh
 
 ### Changed
