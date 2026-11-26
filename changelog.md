@@ -6,6 +6,31 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Versions are
 
 ---
 
+## 2026-11-26 — Daily data refresh
+
+### Changed
+- **Tech v3:** Prices, day change, 6M/90D/30D/YTD returns, 6-month sparklines and fundamentals refreshed to the Nov 25 close (4:00 PM ET) — 23 dataset cards plus the AMBA watchlist card's numeric cells. Hero stamp carries the snapshot time.
+- **Deep-Dive v4:** Current prices refreshed for all 9 picks, plus the "stock at $X" figure in 7 Wall Street boxes (FLNC, AAOI, MU, SMCI, SNDK, ANET, AMPX). APH and VST quote upside percentages rather than an absolute price, so those boxes carry no price to refresh. Entry zones, take-profit levels and analyst mean/high/low targets left untouched by design.
+- **Reversal badges:** unchanged at 6 (DOCU, OKTA, VEEV, QCOM, AEP, AOSL).
+
+### Movers since the Nov 24 snapshot
+- Up >10%: FLNC +23.1% ($3.84 → $4.72).
+- Down >10%: AMBA -33.0% ($53.23 → $35.68).
+- Next largest decliners: SNOW -0.9%, AOSL -1.4%, HIMX -2.0%, OKTA -2.0%, ANET -2.3%, AMKR -2.3%, ETN -2.4%, GLW -2.6%, LUMN -2.8%, ARM -2.9%, AMPX -3.1%, STX -3.3%, MRVL -3.4%, APH -3.4%, DDOG -4.8%, VICR -5.0%, MU -7.2%, SNDK -8.1%, AAOI -8.9%.
+- Gainers after FLNC: DOCU +3.8%, MNDY +2.5%, QCOM +2.4%, NTAP +1.3%, SMCI +1.2%, AEP +0.9%, VEEV +0.7%, VST +0.5%.
+- Breadth: 9 up, 20 down across the 29 names present in both snapshots. Median -2.3%.
+
+### Notes
+- **Nov 26 is Thanksgiving; the US market is closed.** This refresh therefore carries the Nov 25 close — the last settled print — not an intraday quote.
+- **AMBA: post-earnings collapse.** Ambarella's quarter ended Oct 31 (EPS $0.28, roughly 11% below consensus) landed before the Nov 25 session. Nov 25 coverage tied the drop to memory shortages hitting chip orders, alongside a Morgan Stanley downgrade and a BofA note on the memory squeeze. The stock fell 19.8% on Nov 25 and -33.0% against the Nov 24 snapshot. The AMBA card's numeric cells are refreshed, but **its hand-authored prose is now stale and partly inverted**: it still reads "$77.92 … 104x forward earnings … already run 61% from 52-week lows", and its verdict holds a "WATCHLIST — $60-65" band while the stock trades at $35.68, roughly 40% below that band. Deliberately not rewritten — the bear case and the entry band are thesis judgments. **Needs a human edit.**
+- **FLNC: fiscal Q4 2026 results plus an RBC target raise.** Fluence's Sept-30 quarter (EPS -$0.68, about 13% below consensus) and RBC lifting its target to $6 from $4 (Sector Perform) drove a +17.5% intraday move on Nov 25 that closed +15.1%, and +23.1% against the Nov 24 snapshot. The deep-dive card's stated analyst mean ($17.35) and its "targets are stale — buy before the revision" call are untouched; the revision it anticipated is now visible in RBC's number, and re-pricing that card is a thesis edit.
+- SNDK remains post-split ($73.61) with its levels still written in pre-split dollars. The "8:1 SPLIT 11/20 · LEVELS PRE-SPLIT" badge is unchanged and still accurate. **Re-basing those levels is still outstanding.**
+- Prices are a close, not an intraday snapshot, so every figure here is a Nov 25 settlement price.
+- Every ticker is cross-checked between two independent Yahoo endpoints before acceptance. Zero disagreements this run.
+- Verified after writing: both docs rendered headless (Edge) and 40 value checks were read back out of the live DOM against the data file — zero mismatches, zero page errors, zero console errors. All 144 non-price dollar amounts in the deep-dive pick cards diffed before vs after: zero changed, and each of the 9 cards is byte-identical apart from its ticker price span and its "(stock at $X)" phrase. Div/span/p tag balance unchanged, no horizontal overflow at 1440 or 1024, the SNDK badge still sits on a single row at 5.64:1 contrast with no clipping.
+
+---
+
 ## 2026-11-24 — Daily data refresh
 
 ### Changed
