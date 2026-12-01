@@ -6,6 +6,37 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Versions are
 
 ---
 
+## 2026-12-01 — Daily data refresh
+
+### Changed
+- **Tech v3:** Prices, day change, 6M/90D/30D/YTD returns, 6-month sparklines and fundamentals refreshed to the Dec 1, 2026 · 9:31 AM ET quote — 23 dataset cards plus the AMBA watchlist card's numeric cells. Hero stamp carries the snapshot time.
+- **Deep-Dive v4:** Current prices refreshed for all 9 picks, plus the "stock at $X" figure in 7 Wall Street boxes (FLNC, AAOI, MU, SMCI, SNDK, ANET, AMPX). APH and VST quote upside percentages rather than an absolute price, so those boxes carry no price to refresh. Entry zones, take-profit levels and analyst mean/high/low targets left untouched by design.
+- **Reversal badges:** 6 → 3. The Nov 27–Dec 1 rally flipped the 30D return positive for OKTA, VEEV and QCOM, clearing their badges. Remaining: DOCU (down), ANET (up), AEP (down).
+
+### Movers since the Nov 25 snapshot
+- **Breadth: 26 up, 3 down across 29 names. Median +10.4%.** This is the widest one-day-pair move in the file's history; treat the basket-wide numbers as a beta event, not stock-specific news.
+- Up >10% (16 names): AMPX +25.9%, VICR +21.7%, STX +20.9%, AOSL +20.7%, SNDK +20.1%, MU +16.2%, FLNC +16.1%, AAOI +15.1%, AMKR +14.7%, ANET +14.3%, HIMX +13.6%, MRVL +13.4%, GLW +11.2%, APH +10.9%, LUMN +10.4%, SNOW +10.1%.
+- Down: AEP -0.2%, VEEV -2.3%, DOCU -5.9%.
+- Under 10% but up: DDOG +9.0%, ARM +7.9%, VST +6.4%, ETN +6.3%, OKTA +5.1%, SMCI +4.2%, NTAP +4.1%, AMBA +3.4%, QCOM +1.4%, MNDY +1.2%.
+- Index context over the identical span: SPY +2.6% ($716.70 → $735.52), QQQ +4.2% ($633.93 → $660.78). The basket ran roughly 2.5–4x the index, so most of this is high-beta amplification rather than idiosyncratic news.
+
+### Notes
+- **This snapshot is an intraday quote, not a close.** Pulled at 09:31 ET on the day of the run, about a minute after the opening bell. Prior refreshes carried settled closes; these numbers will move before the closing print.
+- **SNDK: Yahoo has a bar gap from 2026-11-20 through 2026-11-30** (the 8:1 split rebasing window). Its 6-month sparkline runs 11/19 straight into 12/01, so its time axis is compressed across that gap, and its 6M/90D/30D/YTD returns are computed against the last bar available before each cutoff. The prices themselves are correct; the series is short seven sessions. Not patched — needs a backfill decision.
+- **SNDK levels are still written pre-split** behind the unchanged "8:1 SPLIT 11/20 · LEVELS PRE-SPLIT" badge. Re-basing them remains a thesis edit.
+- **APH card prose is on a pre-split basis** (2:1 on 2026-09-03). Its Wall Street box reads "42% upside from $128" against a post-split ticker of $81.08, and its Technical Snapshot reads "Current levels ($124)". Those dollar figures are pre-split counterparts of the current price, so refreshing them would break the card's stated upside percentages. Left alone; needs a human edit.
+- **VST card prose is stale on price.** Its Wall Street box reads "55% upside from $148" and its Technical Snapshot reads "Current levels ($148)" while the stock trades at $129.10. The 55% figure is arithmetic off $148, so it was not touched — but the card now overstates downside and understates upside. Needs a human edit.
+- Fundamentals strips were rebuilt from the live feed and came back **identical to the prior snapshot on all 23 cards** — no new reporting in the window.
+- Every ticker is cross-checked between two independent Yahoo endpoints before acceptance. Three sub-0.65% disagreements this run (AMKR 0.61%, AAOI 0.45%, VICR 0.41%), all explained by quote-endpoint vs chart-endpoint timing on an open print.
+
+### Verified after writing
+- Both docs re-rendered headless (Edge). 40 values read back out of the live DOM against the data file: zero mismatches, zero page errors, zero console errors.
+- Deep-dive thesis guard: every price span, every "(stock at $X)" phrase and the hero stamp were masked out, then the pre- and post-refresh files were compared byte-for-byte. Identical outside those fields — no entry zone, target, analyst number or prose line moved.
+- Tag balance unchanged; no horizontal overflow and no clipped boxes at 1440 or 1024 px.
+- All 23 sparklines rebuilt (0 of 23 left with the previous run's geometry).
+
+---
+
 ## 2026-11-26 — Daily data refresh
 
 ### Changed
