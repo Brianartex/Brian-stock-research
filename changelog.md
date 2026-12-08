@@ -6,6 +6,38 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Versions are
 
 ---
 
+## 2026-12-08 — Daily data refresh
+
+### Changed
+- **Tech v3:** Prices, day change, 6M/90D/30D/YTD returns, 6-month sparklines and fundamentals refreshed to the Dec 8, 2026 · 9:30 AM ET quote — 23 dataset cards plus the AMBA watchlist card's numeric cells. Hero stamp carries the snapshot time.
+- **Deep-Dive v4:** Current prices refreshed for all 9 picks, plus the "stock at $X" figure in 7 Wall Street boxes (FLNC, AAOI, MU, SMCI, SNDK, ANET, AMPX). APH and VST quote upside percentages rather than an absolute price, so those boxes carry no price to refresh. Entry zones, take-profit levels and analyst mean/high/low targets left untouched by design.
+- **Reversal badges:** 2 → 9. The selloff pushed 30-day and 90-day returns onto opposite sides of zero across most of the book: ANET up, AOSL up, GLW up, MRVL up, NTAP up, SNOW up, STX up, VEEV down, VST up. DOCU and QCOM cleared.
+
+### Movers since the Dec 3 snapshot
+- **Breadth: 3 up, 26 down across 29 names. Median -8.1%.** A broad de-rating, not a single-name event.
+- Ten names moved 10% or more. Worst AAOI -20.1% ($44.03 → $35.20); best DOCU +12.3% ($78.55 → $88.18).
+- Down: SNOW -1.7%, ANET -2.1%, AEP -2.2%, MNDY -4.5%, QCOM -4.7%, SNDK -5.2%, VST -5.5%, DDOG -5.8%, LUMN -6.4%, MRVL -7.4%, APH -7.7%, ETN -8.1%, MU -8.6%, GLW -8.7%, AMKR -8.9%, HIMX -9.4%, OKTA -9.5%.
+- Up but under 10%: VEEV +6.5%, NTAP +3.2%.
+- Index context, Dec 3 close to the Dec 8 open print: SPY -2.2% ($739.18 → $723.17), QQQ -3.8% ($672.16 → $646.82), Nasdaq Composite -3.4%. The median basket name at -8.1% fell roughly two to four times as hard as the index, so this is a high-beta basket drawing down faster than the tape rather than index beta alone.
+
+### Notes
+- **This snapshot is an intraday quote, not a close.** Pulled at 9:30 AM ET on Dec 8, 2026, on the opening print. These numbers will move before the closing print.
+- **SNDK's bar gap is healed.** The 2026-11-20 to 2026-12-02 sessions that Yahoo dropped during the 8:1 split rebasing are back. The series now carries 128 bars with no missing sessions, and the 6-month sparkline draws through the split instead of jumping 11/19 to 12/03. This closes the data item that had been open since Nov 24.
+- **DOCU and SNOW re-reported, and the feed moved under the prose.** DOCU operating margin 12.0% → 13.3% and the analyst mean target $73.93 → $84.53. SNOW revenue $5.43B → $5.96B (+9.6%) and operating margin -22.4% → -19.0%. The fundamentals strips follow the feed; the card prose does not.
+- **DOCU now trades above its analyst mean target** at $88.18 against $84.53 (+4.3%). It is the only name in the 29 that does.
+- **SNDK levels are still written pre-split** behind the unchanged "8:1 SPLIT 11/20 · LEVELS PRE-SPLIT" badge. Re-basing them remains a thesis edit.
+- **APH and VST entry prose is still stale on price.** APH's Technical Snapshot reads "Current levels ($124)" against a ticker of $76.51 (-38%); VST's reads "Current levels ($148)" against $128.50, and the tech card's VST entry line carries the same $148. Both are entry-zone fields, so the refresh does not touch them.
+- **MRVL card prose still carries the pre-report figures** ("$8.2B revenue", "17% operating margins, $1.44B FCF") against a feed that now reads $10.53B revenue and 52.1% growth.
+- Every ticker is cross-checked between two independent Yahoo endpoints before acceptance. Two sub-0.7% disagreements this run (GLW 0.57%, SMCI 0.65%), both explained by quote-endpoint against chart-endpoint timing on an open print.
+
+### Verified after writing
+- Both docs re-rendered headless (Chromium). 40 values read back out of the live DOM against the data file: zero mismatches, zero page errors, zero console errors.
+- Deep-dive thesis guard: every price span, every "(stock at $X)" phrase and the hero stamp were masked out, then the pre- and post-refresh files were compared byte-for-byte. Identical outside those fields — no entry zone, target, analyst number or prose line moved.
+- Tag balance unchanged (221/221 and 1150/1150); no horizontal overflow and no clipped boxes at 1440 or 1024 px.
+- All 23 sparklines rebuilt (0 of 23 left with the previous run's geometry).
+
+---
+
 ## 2026-12-03 — Daily data refresh
 
 ### Changed
