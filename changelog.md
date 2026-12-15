@@ -6,6 +6,41 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Versions are
 
 ---
 
+## 2026-12-15 — Daily data refresh
+
+### Changed
+- **Tech v3:** Prices, day change, 6M/90D/30D/YTD returns, 6-month sparklines and fundamentals refreshed to the Dec 15, 2026 · 9:31 AM ET quote — 23 dataset cards plus the AMBA watchlist card's numeric cells. Hero stamp carries the snapshot time.
+- **Deep-Dive v4:** Current prices refreshed for all 9 picks, plus the "stock at $X" figure in 7 Wall Street boxes (FLNC, AAOI, MU, SMCI, SNDK, ANET, AMPX). APH and VST quote upside percentages rather than an absolute price, so those boxes carry no price to refresh. Entry zones, take-profit levels and analyst mean/high/low targets left untouched by design.
+- **Reversal badges:** 7 → 4. Five cleared as 30-day and 90-day returns came back onto the same side of zero (DDOG, MU, NTAP, VEEV, VST); two fired this run (DOCU, LUMN); 2 held (AEP, STX).
+
+### Movers since the Dec 10 snapshot
+- **Breadth: 3 up, 26 down across 29 names. Median -3.8%.** A broad de-rating of the whole basket against a flat-to-up tape.
+- No name moved 10% or more. Best MU +2.9% ($747.85 → $769.37); worst AAOI -8.9% ($36.90 → $33.61).
+- Down: AOSL -0.1%, ARM -1.0%, HIMX -1.2%, VICR -1.5%, ANET -2.2%, AEP -2.8%, AMKR -3.0%, AMBA -3.2%, MNDY -3.5%, AMPX -3.6%, ETN -3.7%, VEEV -3.8%, DOCU -3.8%, FLNC -3.9%, LUMN -4.0%, DDOG -4.2%, QCOM -4.5%, SNOW -4.9%, VST -5.1%, APH -5.1%, GLW -5.8%, SNDK -6.2%, OKTA -6.2%, SMCI -8.1%, NTAP -8.5%, AAOI -8.9%.
+- Up: MU +2.9%, STX +0.6%, MRVL +0.4%.
+- Index over the same span, Dec 10 close to the Dec 15 print: SPY -0.4% ($703.50 → $700.45), QQQ +0.7% ($632.60 → $637.29), Nasdaq Composite +0.6% (23,334.34 → 23,478.53). The median basket name at -3.8% fell about four points below a flat tape — high beta working in the down direction while the index held.
+
+### Notes
+- **This snapshot is an intraday quote, not a close.** Pulled at 9:31 AM ET on Dec 15, 2026, on the opening print. These numbers will move before the closing print.
+- **The deep-dive's Wall Street boxes carry May-era analyst targets, and they have drifted away from the street.** The refresh does not touch these fields, so this is a report, not a fix. Doc mean against today's feed: FLNC $17.35 vs $6.46, AAOI $151 vs $98.33, MU $556 vs $1,394.58, APH $182 vs $105.11, ANET $189 vs $249.30, VST $229 vs $197.49, SNDK $1,399 pre-split vs $233.28 post-split ($1,866.25 re-based). MU and FLNC are the two that would change the read: the doc has the street 2.5x too low on MU and 2.7x too high on FLNC. AAOI joined them this run — the doc's $151 is 1.5x a feed mean that fell 9.8% to $98.33.
+- **APH and VST show a derived upside percentage that is now wrong twice over.** Both boxes read "(42% upside)" and "(55% upside)", computed against a $128 APH and a $148 VST. At today's $73.16 and $129.60 those become 149% and 77% against the doc's own means. Left as-is: upside percentage is a target expression, not a raw price.
+- **DOCU stays below its mean target.** $80.02 against $85.80 (7.2% upside); the feed mean held at $85.80.
+- **MU rose 2.9% while its feed mean target slipped** $1,450.58 → $1,394.58 (-3.9%). Price still sits 39% below its 52-week high of $1,255.00.
+- **AAOI fell 8.9% and the feed mean dropped 9.8%**, $109.00 → $98.33, on 6 analysts (was 5).
+- **VICR's feed mean fell 3.2%** ($365.00 → $353.33) and the analyst count dropped 4 → 3.
+- **AMBA's Forward P/E cell jumped 286x → 1,063x** on a forward-EPS revision ($0.11 → $0.03). The compressed row follows the feed; the hand-authored prose still reads "$77.92 … 104x forward earnings" and "$0.75 EPS Forward" — the card now contradicts itself. Needs a human edit.
+- **SNDK's series stays whole.** 128 bars from Jun 15 to Dec 15, no session gap over four days. The split-era hole has not reopened.
+- **Unchanged stale prose, still needs a human:** APH's Technical Snapshot reads "Current levels ($124)" against a ticker of $73.16 (-41%); VST's reads "Current levels ($148)" against $129.60 (-12%). Both are entry-zone fields. SNDK levels remain written pre-split behind the unchanged badge.
+- Every ticker is cross-checked between two independent Yahoo endpoints before acceptance. 3 sub-0.8% disagreements this run (MNDY 0.42%, SNDK 0.37%, AMPX 0.35%), all explained by quote-endpoint against chart-endpoint timing on an open print.
+
+### Verified after writing
+- Both docs re-rendered headless (Chromium). 40 values read back out of the live DOM against the data file: zero mismatches, zero page errors, zero console errors.
+- Deep-dive thesis guard: every price span, every "(stock at $X)" phrase and the hero stamp were masked out, then the pre- and post-refresh files were compared byte-for-byte. Identical outside those fields — no entry zone, target, analyst number or prose line moved.
+- Tag balance unchanged (221/221 and 1150/1150); no horizontal overflow and no clipped boxes at 1440 or 1024 px.
+- All 23 sparklines rebuilt (0 of 23 left with the previous run's geometry).
+
+---
+
 ## 2026-12-10 — Daily data refresh
 
 ### Changed
