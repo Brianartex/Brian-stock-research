@@ -6,6 +6,45 @@ Format inspired by [Keep a Changelog](https://keepachangelog.com/). Versions are
 
 ---
 
+## 2026-12-17 — Daily data refresh
+
+### Changed
+- **Tech v3:** Prices, day change, 6M/90D/30D/YTD returns, 6-month sparklines and fundamentals refreshed to the Dec 17, 2026 · 9:31 AM ET quote — 23 dataset cards plus the AMBA watchlist card's numeric cells. Hero stamp carries the snapshot time.
+- **Deep-Dive v4:** Current prices refreshed for all 9 picks, plus the "stock at $X" figure in 7 Wall Street boxes (FLNC, AAOI, MU, SMCI, SNDK, ANET, AMPX). APH and VST quote upside percentages rather than an absolute price, so those boxes carry no price to refresh. Entry zones, take-profit levels and analyst mean/high/low targets left untouched by design.
+- **Reversal badges:** 4 → 12. Two cleared (AEP, DOCU); ten fired this run — nine on 30-day returns crossing above zero against a still-negative 90-day (AMPX, ARM, DDOG, GLW, MRVL, MU, NTAP, SNOW, VST), and VEEV on the opposite pairing (30-day negative against a 90-day just above zero); 2 held (LUMN, STX).
+
+### Movers since the Dec 15 snapshot
+- **Breadth: 27 up, 2 down across 29 names. Median +8.9%.** A broad bid across the whole basket — the mirror of Dec 15's broad de-rating.
+- 11 names moved 10% or more. Best FLNC +22.9% ($5.24 → $6.44); worst AEP -1.3% ($122.94 → $121.35).
+- Other names up 10% or more: VICR +16.3% ($126.71 → $147.33), ARM +15.7% ($159.72 → $184.80), STX +13.9% ($537.97 → $612.48), AOSL +12.1% ($23.50 → $26.34), SMCI +11.6% ($21.59 → $24.08), NTAP +11.4% ($166.57 → $185.60), AMPX +11.0% ($7.10 → $7.88), ANET +11.0% ($191.22 → $212.24), SNDK +10.5% ($87.89 → $97.09), AMBA +10.1% ($30.87 → $34.00).
+- Down: MNDY -1.2%, AEP -1.3%.
+- Up but under 10%: OKTA +9.8%, GLW +9.5%, LUMN +9.0%, QCOM +8.9%, MRVL +8.4%, AMKR +7.7%, MU +7.5%, DDOG +7.0%, AAOI +5.1%, APH +5.0%, VST +3.0%, HIMX +2.8%, ETN +2.4%, SNOW +1.1%, VEEV +0.8%, DOCU +0.3%.
+- Index over the same span, Dec 15 close to the Dec 17 print: SPY +2.6% ($688.57 → $706.53), QQQ +4.1% ($626.53 → $652.14), Nasdaq Composite +3.5% (23,106.43 → 23,911.67). The median basket name at +8.9% ran about 2.5x the Nasdaq's move — high beta working in the up direction this time.
+
+### Notes
+- **This snapshot is an intraday quote, not a close.** Pulled at 9:31 AM ET on Dec 17, 2026, on the opening print. These numbers will move before the closing print.
+- **The deep-dive's Wall Street boxes carry May-era analyst targets, and they have drifted away from the street.** The refresh does not touch these fields, so this is a report, not a fix. Doc mean against today's feed: FLNC $17.35 vs $6.46, AAOI $151 vs $97.00, MU $556 vs $1,394.58, APH $182 vs $105.11, ANET $189 vs $249.65, VST $229 vs $198.10, SNDK $1,399 pre-split vs $233.28 post-split ($1,866.25 re-based). MU and FLNC are the two that would change the read: the doc has the street 2.5x too low on MU and 2.7x too high on FLNC, and AAOI another 1.6x too high.
+- **FLNC is now at its feed mean.** $6.44 against $6.46 after a +22.9% surge since the Dec 15 print — the doc's $17.35 target is 2.7x the live street number.
+- **APH and VST show a derived upside percentage that is now wrong twice over.** Both boxes read "(42% upside)" and "(55% upside)", computed against a $128 APH and a $148 VST. At today's $76.79 and $133.48 those become 137% and 72% against the doc's own means. Left as-is: upside percentage is a target expression, not a raw price.
+- **DOCU stays below its mean target.** $80.22 against $85.80 (6.9% upside); the feed mean held at $85.80.
+- **MU rose 7.5% while its feed mean held at** $1,394.58. Price still sits 34% below its 52-week high of $1,255.00.
+- **AAOI rose 5.1% while its feed mean slipped** $98.33 → $97.00 (-1.4%); forward EPS $3.36 → $3.50 (+4.1%). The doc's $151 mean sits 1.6x above the live feed.
+- **VICR jumped 16.3% to $147.33** against an unchanged feed mean of $353.33 on 3 analysts.
+- **ANET rose 11.0% to $212.24**, now within 2.4% of its 52-week high of $217.41 and above the doc's $189 mean target.
+- **ETN's feed mean fell 1.7%** ($452.65 → $444.77); AEP's rose 0.5% and SNOW's slipped 0.5%. OKTA analyst count 42 → 41; VST forward EPS $9.86 → $9.58.
+- **AMBA's Forward P/E cell jumped 1,063x → 1,171x** as the forward EPS stayed at $0.03. The compressed row follows the feed; the hand-authored prose still reads "$77.92 … 104x forward earnings" and "$0.75 EPS Forward" — the card now contradicts itself. Needs a human edit.
+- **SNDK's series stays whole.** 129 bars from Jun 16 to Dec 17, no session gap over four days. The split-era hole has not reopened.
+- **Unchanged stale prose, still needs a human:** APH's Technical Snapshot reads "Current levels ($124)" against a ticker of $76.79 (-38%); VST's reads "Current levels ($148)" against $133.48 (-10%). Both are entry-zone fields. SNDK levels remain written pre-split behind the unchanged badge.
+- Every ticker is cross-checked between two independent Yahoo endpoints before acceptance. 4 disagreements this run (VICR 0.91%, AAOI 0.48%, FLNC 0.47%, DDOG 0.44%), all explained by quote-endpoint against chart-endpoint timing on an open print.
+
+### Verified after writing
+- Both docs re-rendered headless (Chromium). 40 values read back out of the live DOM against the data file: zero mismatches, zero page errors, zero console errors.
+- Deep-dive thesis guard: every price span, every "(stock at $X)" phrase and the hero stamp were masked out, then the pre- and post-refresh files were compared byte-for-byte. Identical outside those fields — no entry zone, target, analyst number or prose line moved.
+- Tag balance unchanged (221/221 and 1150/1150); no horizontal overflow and no clipped boxes at 1440 or 1024 px.
+- All 23 sparklines rebuilt (0 of 23 left with the previous run's geometry).
+
+---
+
 ## 2026-12-15 — Daily data refresh
 
 ### Changed
